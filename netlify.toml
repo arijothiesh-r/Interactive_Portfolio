@@ -1,0 +1,10 @@
+# The portfolio app lives in a subfolder, so Netlify must build from there.
+[build]
+  base = "ari-jothiesh-3d-portfolio"
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
