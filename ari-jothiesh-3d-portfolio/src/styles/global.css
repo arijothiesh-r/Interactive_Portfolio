@@ -1,0 +1,180 @@
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.45s ease;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent-primary) 28%, transparent);
+    color: var(--text-primary);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Glass surfaces & dimensional panels */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-card {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--bg-card) 92%, transparent),
+    color-mix(in srgb, var(--bg-secondary) 86%, transparent)
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+/* Subtle architectural grid overlay */
+.bg-architect-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--text-secondary) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--text-secondary) 6%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* 3D Flip Calendar Hinge Animation */
+.calendar-perspective {
+  perspective: 1100px;
+}
+
+.calendar-leaf {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+@keyframes calendarLeafFlipOut {
+  0% {
+    transform: rotateX(0deg);
+    opacity: 1;
+  }
+  55% {
+    transform: rotateX(-95deg);
+    opacity: 0.35;
+  }
+  100% {
+    transform: rotateX(-135deg);
+    opacity: 0;
+  }
+}
+
+.animate-calendar-flip {
+  animation: calendarLeafFlipOut 0.62s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+
+/* 3D Project Door Hinge */
+.door-perspective {
+  perspective: 1100px;
+}
+
+.door-slab {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.door-trigger:hover .door-slab,
+.door-trigger:focus-visible .door-slab,
+.door-trigger[data-active='true'] .door-slab {
+  transform: rotateY(-56deg);
+}
+
+/* Theme transition wave overlay */
+@keyframes themeIlluminate {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.15);
+  }
+  55% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+.theme-wave-light {
+  background: radial-gradient(circle, rgba(255, 250, 236, 0.85) 0%, rgba(25, 207, 161, 0.25) 45%, transparent 72%);
+  animation: themeIlluminate 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.theme-wave-dark {
+  background: radial-gradient(circle, rgba(8, 12, 20, 0.92) 0%, rgba(16, 24, 39, 0.5) 55%, transparent 78%);
+  animation: themeIlluminate 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean print formatting for Recruiter Quick View / Resume */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  header,
+  footer,
+  .no-print,
+  canvas {
+    display: none !important;
+  }
+  .print-only-resume {
+    display: block !important;
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}

@@ -1,0 +1,64 @@
+/* ==========================================================================
+   ARI JOTHIESH R — CENTRALISED DESIGN TOKENS (DARK & LIGHT INDIVIDUALLY TUNED)
+   ========================================================================== */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-primary: #080c14;
+  --bg-secondary: #101827;
+  --bg-card: #141e2d;
+  --bg-elevated: #1a2639;
+  --bg-glass: rgba(16, 24, 39, 0.72);
+  --bg-glass-strong: rgba(12, 19, 32, 0.88);
+
+  --text-primary: #f4f6fa;
+  --text-secondary: #9caac0;
+  --text-muted: #72839c;
+
+  --accent-primary: #19cfa1;
+  --accent-secondary: #5d8bff;
+  --accent-metallic: #d7b77d;
+  --accent-rose: #f472b6;
+
+  --border-subtle: rgba(156, 170, 192, 0.14);
+  --border-strong: rgba(25, 207, 161, 0.34);
+
+  --shadow-card: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+  --shadow-glow: 0 0 40px rgba(25, 207, 161, 0.14);
+  --paper-surface: #f4efe4;
+  --paper-ink: #1a202c;
+  --paper-muted: #5a6578;
+  --spiral-ring: #d7b77d;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-primary: #f3f6fa;
+  --bg-secondary: #e7edf4;
+  --bg-card: #ffffff;
+  --bg-elevated: #f8fafd;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-glass-strong: rgba(255, 255, 255, 0.92);
+
+  --text-primary: #111827;
+  --text-secondary: #526175;
+  --text-muted: #6e7d91;
+
+  --accent-primary: #087f70;
+  --accent-secondary: #345bd1;
+  --accent-metallic: #977445;
+  --accent-rose: #be185d;
+
+  --border-subtle: rgba(17, 24, 39, 0.1);
+  --border-strong: rgba(8, 127, 112, 0.32);
+
+  --shadow-card: 0 20px 50px -18px rgba(17, 24, 39, 0.12);
+  --shadow-glow: 0 0 36px rgba(8, 127, 112, 0.12);
+  --paper-surface: #fffdf8;
+  --paper-ink: #17202a;
+  --paper-muted: #5a6676;
+  --spiral-ring: #977445;
+}
